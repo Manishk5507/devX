@@ -4,6 +4,7 @@ import Card from './common/Card';
 import Icon from './common/Icon';
 import Button from './common/Button';
 import useBookmark from '../hooks/useBookmark';
+import Tilt3D from './Tilt3D';
 
 interface ResourceCardProps {
   resource: ResourceItem;
@@ -12,7 +13,14 @@ interface ResourceCardProps {
 const ResourceCard: React.FC<ResourceCardProps> = ({ resource }) => {
   const { isBookmarked, toggle } = useBookmark('resource', resource.title);
   return (
-    <Card interactive className="flex flex-col gap-3" aria-label={`Resource ${resource.title}`}>
+    <Tilt3D>
+    <Card
+      interactive
+      className="flex flex-col gap-3"
+      aria-label={`Resource ${resource.title}`}
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.2 }}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h4 className="font-semibold text-sm">{resource.title}</h4>
@@ -35,15 +43,10 @@ const ResourceCard: React.FC<ResourceCardProps> = ({ resource }) => {
             </span>
           ))}
         </div>
-        <Button
-          as-child="true" // not real prop; placeholder
-          onClick={() => window.open(resource.url, '_blank', 'noopener')}
-          variant="secondary"
-        >
-          Visit
-        </Button>
+  <Button onClick={() => window.open(resource.url, '_blank', 'noopener')} variant="secondary">Visit</Button>
       </div>
-    </Card>
+  </Card>
+  </Tilt3D>
   );
 };
 

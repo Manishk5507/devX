@@ -1,7 +1,8 @@
 import React from 'react';
 import clsx from 'clsx';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 
-interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ButtonProps extends HTMLMotionProps<'button'> {
   variant?: 'primary' | 'secondary' | 'ghost';
 }
 
@@ -13,8 +14,15 @@ const variants: Record<string, string> = {
   ghost: 'bg-transparent hover:bg-gray-800 text-gray-200'
 };
 
-export const Button: React.FC<ButtonProps> = ({ variant = 'primary', className, ...rest }) => (
-  <button className={clsx(base, variants[variant], className)} {...rest} />
+export const Button: React.FC<ButtonProps> = ({ variant = 'primary', className, disabled, ...rest }) => (
+  <motion.button
+    whileHover={disabled ? undefined : { scale: 1.03 }}
+    whileTap={disabled ? undefined : { scale: 0.98 }}
+    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+    className={clsx(base, variants[variant], className)}
+    disabled={disabled}
+    {...rest}
+  />
 );
 
 export default Button;

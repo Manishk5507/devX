@@ -1,21 +1,27 @@
 import React from 'react';
 import clsx from 'clsx';
+import { motion, type HTMLMotionProps } from 'framer-motion';
 
-interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CardProps extends HTMLMotionProps<'div'> {
   interactive?: boolean;
 }
 
 export const Card: React.FC<CardProps> = ({ interactive = false, className, children, ...rest }) => (
-  <div
+  <motion.div
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: '-10% 0px' }}
+    whileHover={interactive ? { y: -2 } : undefined}
+    transition={{ duration: 0.3, ease: 'easeOut' }}
     className={clsx(
-      'rounded-lg border border-gray-800 bg-gray-900/60 p-4 shadow-sm',
-      interactive && 'transition hover:shadow-lg hover:border-brand-600 cursor-pointer',
+      'rounded-lg border border-gray-800 bg-gray-900/60 p-4 shadow-sm will-change-transform',
+      interactive && 'hover:shadow-lg hover:border-brand-600 cursor-pointer',
       className
     )}
     {...rest}
   >
     {children}
-  </div>
+  </motion.div>
 );
 
 export default Card;

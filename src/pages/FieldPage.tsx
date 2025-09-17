@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { FieldData } from '../types';
 import { loadField } from '../services/resourcesService';
 import RoadmapVisualizer from '../components/RoadmapVisualizer';
+import ThreeRoadmapPreview from '../components/ThreeRoadmapPreview';
 import ResourceCard from '../components/ResourceCard';
 import ProjectCard from '../components/ProjectCard';
 import Quiz from '../components/Quiz';
@@ -33,6 +34,7 @@ const FieldPage: React.FC = () => {
 
       <section className="space-y-4" aria-label="Roadmap">
         <h3 className="font-semibold text-lg">Roadmap</h3>
+        <ThreeRoadmapPreview />
         <RoadmapVisualizer tiers={data.tiers} />
       </section>
 

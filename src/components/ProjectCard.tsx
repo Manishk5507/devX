@@ -1,6 +1,7 @@
 import React from 'react';
 import { ProjectItem } from '../types';
 import Card from './common/Card';
+import Tilt3D from './Tilt3D';
 import Button from './common/Button';
 import useBookmark from '../hooks/useBookmark';
 
@@ -10,8 +11,15 @@ interface ProjectCardProps {
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
   const { isBookmarked, toggle } = useBookmark('project', project.title);
+
   return (
-    <Card interactive className="space-y-3" aria-label={`Project ${project.title}`}>
+    <Tilt3D>
+    <Card
+      interactive
+      className="space-y-3"
+      aria-label={`Project ${project.title}`}
+      transition={{ type: 'spring', stiffness: 200, damping: 15 }}
+    >
       <div className="flex items-start justify-between gap-3">
         <div>
           <h4 className="font-semibold text-sm">{project.title}</h4>
@@ -30,7 +38,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           Open Template
         </Button>
       )}
-    </Card>
+  </Card>
+  </Tilt3D>
   );
 };
 
