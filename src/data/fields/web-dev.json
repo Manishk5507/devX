@@ -1,0 +1,38 @@
+{
+  "id": "web-dev",
+  "title": "Web Development",
+  "summary": "Build dynamic, responsive websites and web apps using HTML, CSS, JavaScript, and modern frameworks.",
+  "tiers": {
+    "beginner": [
+      { "id": "html", "title": "HTML", "desc": "Structure content with semantic tags", "hours": 8 },
+      { "id": "css", "title": "CSS", "desc": "Layout & responsive design; Flexbox/Grid", "hours": 12 },
+      { "id": "git", "title": "Git & GitHub", "desc": "Version control basics, branching", "hours": 6 }
+    ],
+    "intermediate": [
+      { "id": "js", "title": "JavaScript", "desc": "DOM, async, fetch, ES6+", "hours": 30 },
+      { "id": "react", "title": "React", "desc": "Components, hooks, state, routing", "hours": 40 },
+      { "id": "api", "title": "APIs", "desc": "REST basics, JSON, simple auth", "hours": 10 }
+    ],
+    "advanced": [
+      { "id": "testing", "title": "Testing", "desc": "Jest, React Testing Library", "hours": 15 },
+      { "id": "deploy", "title": "Deployment", "desc": "CI/CD, Vercel/Netlify, Docker basics", "hours": 12 },
+      { "id": "perf", "title": "Performance", "desc": "Lighthouse, code splitting, caching", "hours": 10 }
+    ]
+  },
+  "resources": [
+    { "title": "MDN Web Docs", "type": "docs", "url": "https://developer.mozilla.org", "tags": ["docs", "free"] },
+    { "title": "freeCodeCamp - Responsive Web Design", "type": "course", "url": "https://freecodecamp.org", "tags": ["course", "free"] },
+    { "title": "The Odin Project", "type": "course", "url": "https://www.theodinproject.com", "tags": ["curriculum", "free"] },
+    { "title": "Frontend Masters", "type": "course", "url": "https://frontendmasters.com", "tags": ["paid", "video"] }
+  ],
+  "projects": [
+    { "title": "Personal Portfolio", "desc": "Static site with responsive layout", "difficulty": "beginner", "repoTemplate": "https://github.com/some/template-portfolio" },
+    { "title": "To-Do App (React)", "desc": "CRUD with local state or backend", "difficulty": "intermediate" },
+    { "title": "Weather Dashboard", "desc": "Fetch API data + charts", "difficulty": "intermediate" }
+  ],
+  "quiz": [
+    { "question": "What does HTML stand for?", "options": ["Hyper Text Markup Language", "High Text Machine Language", "Hyperlinks and Text Markup Language"], "answerIndex": 0 },
+    { "question": "Which CSS layout system is best for two-dimensional layouts?", "options": ["Flexbox", "Grid", "Inline-block"], "answerIndex": 1 },
+    { "question": "Which method fetches JSON from an API?", "options": ["fetch()", "querySelector()", "JSON.parseFile()"], "answerIndex": 0 }
+  ]
+}
